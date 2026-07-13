@@ -1,0 +1,30 @@
+# Example Meshtastic node configuration for the Western Ghats mesh (Layer 1).
+# Apply with:  meshtastic --configure meshtastic-node.yaml
+#
+# NOTE: This is a template. Set your own channel PSK and per-node name.
+#       Do NOT commit a real pre-shared key.
+
+owner: WG-01                 # unique per node (WG-01, WG-02, WG-03, ...)
+
+config:
+  lora:
+    region: IN               # 865-867 MHz India ISM band — required
+    modem_preset: LONG_FAST  # start here; move to a longer-range preset if hops are far
+    hop_limit: 3             # allow multi-hop relaying across the corridor
+    tx_enabled: true
+
+  position:
+    gps_enabled: true        # T-Beam has GPS; report position across the mesh
+    position_broadcast_secs: 900   # every 15 min (raise to save power)
+
+  power:
+    is_power_saving: true    # low duty cycle — important for solar nodes
+
+# Shared channel — every node must use the SAME name + PSK to mesh.
+# Replace the placeholder psk with your own generated key and keep it secret.
+channels:
+  - index: 0
+    role: PRIMARY
+    settings:
+      name: WGMESH
+      psk: base64:REPLACE_WITH_YOUR_OWN_KEY==
